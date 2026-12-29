@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "RDM — Reddit",
+  "version": "0.2.0",
+  "description": "Copies an available Reddit video manifest from the active, authorized Reddit post. No cookies or external services.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "clipboardWrite"
+  ],
+  "action": {
+    "default_title": "RDM — Reddit",
+    "default_popup": "popup.html"
+  }
+}

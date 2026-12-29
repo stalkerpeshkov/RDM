@@ -1,0 +1,13 @@
+/tools/
+/build/
+/dist/
+/__pycache__/
+*.pyc
+*.spec
+*.zip
+*.exe
+/rebrand.py
+/capture_preview.py
+/SHA256SUMS.txt
+/polish.py
+/docs/preview.bmp

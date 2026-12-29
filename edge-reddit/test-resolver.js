@@ -1,0 +1,6 @@
+const assert=require("node:assert/strict");
+const resolve=require("./resolver.js");
+const post={id:"abc123",subreddit_type:"public",secure_media:{reddit_video:{dash_url:"https://v.redd.it/test123/DASHPlaylist.mpd?discard=1",hls_url:"https://v.redd.it/test123/HLSPlaylist.m3u8"}}};
+global.location={protocol:"https:",hostname:"www.reddit.com",pathname:"/r/test/comments/abc123/test/",origin:"https://www.reddit.com"};
+global.fetch=async (url,opts)=>{assert.equal(url,"https://www.reddit.com/r/test/comments/abc123/.json?raw_json=1");assert.equal(opts.credentials,"same-origin");return {ok:true,json:async()=>[{data:{children:[{data:post}]}}]}};
+(async()=>{assert.deepEqual(await resolve(),{url:"https://v.redd.it/test123/DASHPlaylist.mpd"});post.subreddit_type="private";assert.ok((await resolve()).error);post.subreddit_type="public";post.secure_media.reddit_video.dash_url="https://evil.example/x/DASHPlaylist.mpd";post.secure_media.reddit_video.hls_url="https://v.redd.it.evil.example/x/HLSPlaylist.m3u8";assert.ok((await resolve()).error);global.fetch=async()=>({ok:false,status:403});assert.ok((await resolve()).error.includes("403"));global.location.hostname="example.org";assert.ok((await resolve()).error);console.log("5 resolver tests passed");})().catch(e=>{console.error(e);process.exit(1)});
